@@ -1,0 +1,13 @@
+{
+  "name": "goulan-plugin",
+  "description": "勾栏插件 (Goulan-plugin) for TRSS-Yunzai and SnowLuma",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
