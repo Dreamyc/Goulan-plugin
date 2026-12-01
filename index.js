@@ -1,6 +1,5 @@
-import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readConfig } from './lib/config.js';
 import { sendSongFile } from './lib/delivery.js';
 import { downloadSong, loadCover, searchSongs, SongError } from './lib/music.js';
 
@@ -8,37 +7,9 @@ const ORDER = /^#(?:勾栏|聆澜)?点歌/;
 const SEARCH = /^#(?:勾栏|聆澜)?搜歌/;
 const SELECT = /^#(?:勾栏|聆澜)?选歌/;
 const template = fileURLToPath(new URL('./resources/song-card.html', import.meta.url));
-const configPath = resolve('data/goulan-plugin/config.json');
-const previousConfigPath = resolve('data/linglan-song/config.json');
 const active = new Set();
 const choices = new Map();
 const choiceTtl = 120_000;
-
-async function readConfig() {
-  let config = {};
-  try {
-    const raw = await readFile(configPath, 'utf8').catch(error => {
-      if (error.code !== 'ENOENT') throw error;
-      return readFile(previousConfigPath, 'utf8');
-    });
-    config = JSON.parse(raw);
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw new SongError('勾栏插件的 config.json 无法读取。');
-  }
-  if (!config || typeof config !== 'object' || Array.isArray(config)) {
-    throw new SongError('勾栏插件的 config.json 格式错误。');
-  }
-  const configuredKey = process.env.LINGLAN_API_KEY || config.apiKey;
-  const apiKey = typeof configuredKey === 'string' ? configuredKey.trim() : '';
-  if (!apiKey) throw new SongError('请先在 data/goulan-plugin/config.json 中配置聆澜音源密钥。');
-  const quality = config.quality ?? '128k';
-  const maxFileMB = config.maxFileMB ?? 48;
-  if (!['128k', '320k', 'flac'].includes(quality)) throw new SongError('音质可设为 128k、320k 或 flac。');
-  if (!Number.isInteger(maxFileMB) || maxFileMB < 1 || maxFileMB > 100) {
-    throw new SongError('maxFileMB 必须是 1 到 100 之间的整数。');
-  }
-  return { apiKey, quality, maxFileMB };
-}
 
 function requestText(e, command) {
   return String(e.msg ?? '').replace(command, '').trim().replace(/^[+＋]\s*/, '').trim();

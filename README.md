@@ -1,10 +1,18 @@
 # 勾栏插件 · Goulan-plugin
 
+作者 [@Dreamyc](https://github.com/Dreamyc)
+
 适用于 TRSS-Yunzai 和 SnowLuma OneBot v11。插件在 QQ 音乐搜索歌名、歌手和专辑封面，向你配置的聆澜音源请求音频，用 TRSS-Yunzai 自带的渲染器生成「勾栏听曲」歌曲卡片，再通过 SnowLuma 将音频作为私聊或群文件发送。
 
 ## 安装与配置
 
 把整个 `Goulan-plugin` 目录放在 TRSS-Yunzai 的 `plugins` 下。你的容器内安装目录为 `/root/TRSS_AllBot/TRSS-Yunzai/plugins/Goulan-plugin`。插件使用 Node.js 内置模块，无额外依赖。
+
+### 通过锅巴配置
+
+安装后重启 Yunzai，打开锅巴面板的「插件」→「勾栏插件」→「配置」。可填写音源密钥、选择下载音质、设置音频文件上限。密钥框留空时保留已保存的密钥。保存后的设置会在下次点歌时读取。
+
+### 手动配置
 
 在 Yunzai 根目录执行以下命令，创建配置文件。
 
