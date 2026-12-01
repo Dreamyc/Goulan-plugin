@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; width: 880px; background: #101521; font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif; }
+    #container {
+      width: 880px;
+      height: 410px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      color: #f7f4eb;
+      background: linear-gradient(123deg, #273b49 0%, #17232e 49%, #151923 100%);
+      display: grid;
+      grid-template-columns: 288px minmax(0, 1fr);
+      align-items: center;
+      gap: 44px;
+      padding: 46px;
+    }
+    .ambient { position: absolute; inset: -35px; width: calc(100% + 70px); height: calc(100% + 70px); object-fit: cover; filter: blur(58px) saturate(1.12); opacity: .28; z-index: -2; }
+    #container::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 14% 8%, #8ecbc026 0%, transparent 58%), linear-gradient(95deg, #10152112, #131722c9 87%); }
+    .cover {
+      position: relative;
+      width: 288px;
+      height: 288px;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid #f7f4eb2e;
+      border-radius: 16px;
+      box-shadow: 0 25px 38px #080b125c;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(144deg, #94cfc0 0%, #305463 64%, #233447 100%);
+    }
+    .cover img { width: 100%; height: 100%; object-fit: cover; }
+    .disc {
+      width: 180px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid #cfeae092;
+      background: radial-gradient(circle, #1b2937 0 4%, #a8dad0 4.5% 22%, #263945 22.5% 25%, transparent 25.5%), repeating-radial-gradient(circle, #111b25 0 3px, #304551 4px 5px);
+      box-shadow: 0 10px 30px #0005;
+    }
+    .info { height: 288px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+    .brand { display: flex; align-items: center; gap: 10px; color: #b5e1d0; font-size: 17px; font-weight: 650; letter-spacing: .15em; }
+    .mark { display: flex; align-items: center; gap: 3px; height: 24px; }
+    .mark i { display: block; width: 3px; border-radius: 2px; background: currentColor; }
+    .mark i:nth-child(1) { height: 9px; }
+    .mark i:nth-child(2) { height: 18px; }
+    .mark i:nth-child(3) { height: 13px; }
+    .mark i:nth-child(4) { height: 6px; }
+    .main { margin: auto 0; min-width: 0; width: 100%; }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 57px;
+      font-weight: 760;
+      letter-spacing: -.055em;
+      line-height: 1.14;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+    .artist { margin: 0; color: #e0e3df; font-size: 25px; line-height: 1.4; }
+    .artist, .album { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .meta { width: 100%; padding-top: 15px; border-top: 1px solid #d4e7e334; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+    .album { color: #c3cec9; font-size: 17px; }
+    .time { color: #d4ece3; white-space: nowrap; font-size: 17px; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+  </style>
+</head>
+<body>
+  <main id="container">
+    {{if cover}}<img class="ambient" src="{{cover}}" alt="">{{/if}}
+    <figure class="cover">
+      {{if cover}}<img src="{{cover}}" alt="专辑封面">{{else}}<div class="disc" aria-hidden="true"></div>{{/if}}
+    </figure>
+    <section class="info">
+      <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>勾栏听曲</div>
+      <div class="main">
+        <h1>{{title}}</h1>
+        <p class="artist">{{artist}}</p>
+      </div>
+      {{if album || duration}}
+      <div class="meta">
+        <span class="album">{{album}}</span>
+        {{if duration}}<time class="time">{{duration}}</time>{{/if}}
+      </div>
+      {{/if}}
+    </section>
+  </main>
+</body>
+</html>
