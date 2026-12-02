@@ -4,93 +4,209 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
+    @font-face {
+      font-family: "Source Han Sans CN";
+      src: url("{{cardFontUrl}}") format("woff2");
+      font-style: normal;
+      font-weight: 250 900;
+      font-display: block;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; width: 880px; background: #101521; font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif; }
+    body {
+      margin: 0;
+      width: 840px;
+      font-family: "Source Han Sans CN", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    }
     #container {
-      width: 880px;
-      height: 410px;
+      --cover-hue: 258;
+      --cover-saturation: 15%;
+      --accent-hue: 264;
+      --accent-saturation: 19%;
+      --surface-lightness: 34%;
+      width: 840px;
+      height: 344px;
+      padding: 14px;
+      color: hsl(var(--cover-hue) 28% 98%);
+      background: radial-gradient(ellipse at 18% 0%, hsl(var(--cover-hue) var(--cover-saturation) 28%), transparent 66%),
+                  linear-gradient(135deg, hsl(var(--cover-hue) var(--cover-saturation) 15%),
+                                          hsl(var(--accent-hue) var(--accent-saturation) 10%));
+    }
+    .surface {
+      height: 100%;
       position: relative;
       overflow: hidden;
       isolation: isolate;
-      color: #f7f4eb;
-      background: linear-gradient(123deg, #273b49 0%, #17232e 49%, #151923 100%);
+      border: 2px solid transparent;
+      border-radius: 42px;
+      background: radial-gradient(ellipse at 48% 112%, hsl(var(--accent-hue) var(--accent-saturation) 54% / .8), transparent 68%) padding-box,
+                  linear-gradient(119deg, hsl(var(--cover-hue) var(--cover-saturation) calc(var(--surface-lightness) + 6%)),
+                                          hsl(var(--cover-hue) var(--cover-saturation) var(--surface-lightness)) 46%,
+                                          hsl(var(--accent-hue) var(--accent-saturation) calc(var(--surface-lightness) - 11%))) padding-box,
+                  linear-gradient(130deg, hsl(var(--cover-hue) 54% 93%),
+                                          hsl(var(--cover-hue) 50% 76% / .63) 48%,
+                                          hsl(var(--accent-hue) 42% 75% / .35) 85%,
+                                          hsl(var(--accent-hue) 50% 83% / .62)) border-box;
+      box-shadow: 0 14px 34px #08081065, inset 0 1px 3px #fff4;
       display: grid;
-      grid-template-columns: 288px minmax(0, 1fr);
+      grid-template-columns: 208px minmax(0, 1fr);
       align-items: center;
-      gap: 44px;
-      padding: 46px;
+      gap: 30px;
+      padding: 30px 42px 30px 39px;
     }
-    .ambient { position: absolute; inset: -35px; width: calc(100% + 70px); height: calc(100% + 70px); object-fit: cover; filter: blur(58px) saturate(1.12); opacity: .28; z-index: -2; }
-    #container::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 14% 8%, #8ecbc026 0%, transparent 58%), linear-gradient(95deg, #10152112, #131722c9 87%); }
     .cover {
-      position: relative;
-      width: 288px;
-      height: 288px;
+      width: 208px;
+      height: 208px;
       margin: 0;
       overflow: hidden;
-      border: 1px solid #f7f4eb2e;
-      border-radius: 16px;
-      box-shadow: 0 25px 38px #080b125c;
+      border: 1px solid #fff7;
+      border-radius: 34px;
+      box-shadow: 0 17px 29px hsl(var(--cover-hue) 48% 12% / .43);
       display: grid;
       place-items: center;
-      background: linear-gradient(144deg, #94cfc0 0%, #305463 64%, #233447 100%);
+      background: radial-gradient(ellipse at 10% 10%, #d4cee5 2%, #a49cb9 31%, transparent 65%),
+                  linear-gradient(147deg, #77728d 30%, #4f4d66 68%, #3f485d 100%);
     }
-    .cover img { width: 100%; height: 100%; object-fit: cover; }
+    .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .disc {
-      width: 180px;
+      width: 122px;
       aspect-ratio: 1;
       border-radius: 50%;
-      border: 1px solid #cfeae092;
-      background: radial-gradient(circle, #1b2937 0 4%, #a8dad0 4.5% 22%, #263945 22.5% 25%, transparent 25.5%), repeating-radial-gradient(circle, #111b25 0 3px, #304551 4px 5px);
-      box-shadow: 0 10px 30px #0005;
+      border: 1px solid #fff7;
+      transform: rotate(-22deg);
+      background: radial-gradient(circle, #292737 0 5%, #d1c8df 5.5% 21%, #9385a9 21.5% 30%, transparent 30.5%),
+                  repeating-radial-gradient(circle, #302d43 0 3px, #554f69 4px 5px);
+      box-shadow: 0 10px 25px #18132465;
     }
-    .info { height: 288px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
-    .brand { display: flex; align-items: center; gap: 10px; color: #b5e1d0; font-size: 17px; font-weight: 650; letter-spacing: .15em; }
-    .mark { display: flex; align-items: center; gap: 3px; height: 24px; }
-    .mark i { display: block; width: 3px; border-radius: 2px; background: currentColor; }
-    .mark i:nth-child(1) { height: 9px; }
-    .mark i:nth-child(2) { height: 18px; }
-    .mark i:nth-child(3) { height: 13px; }
-    .mark i:nth-child(4) { height: 6px; }
-    .main { margin: auto 0; min-width: 0; width: 100%; }
+    .info { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 4px 14px 5px 12px;
+      border: 1px solid #fff4;
+      border-radius: 999px;
+      background: #fff2;
+      color: hsl(var(--cover-hue) 30% 97%);
+      font-size: 19px;
+      font-weight: 650;
+      line-height: 1.25;
+      letter-spacing: .025em;
+      white-space: nowrap;
+    }
+    .brand::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: hsl(var(--accent-hue) var(--accent-saturation) 83%);
+      box-shadow: 0 0 12px hsl(var(--accent-hue) var(--accent-saturation) 82% / .62);
+    }
     h1 {
-      margin: 0 0 10px;
-      font-size: 57px;
-      font-weight: 760;
-      letter-spacing: -.055em;
-      line-height: 1.14;
+      width: 100%;
+      margin: 11px 0 5px;
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -.035em;
+      line-height: 1.15;
       overflow-wrap: anywhere;
       display: -webkit-box;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 2;
       overflow: hidden;
+      text-shadow: 0 2px 12px #1113;
     }
-    .artist { margin: 0; color: #e0e3df; font-size: 25px; line-height: 1.4; }
+    .artist { width: 100%; margin: 0; color: hsl(var(--cover-hue) 30% 93%); font-size: 26px; line-height: 1.35; font-weight: 650; }
     .artist, .album { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-    .meta { width: 100%; padding-top: 15px; border-top: 1px solid #d4e7e334; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-    .album { color: #c3cec9; font-size: 17px; }
-    .time { color: #d4ece3; white-space: nowrap; font-size: 17px; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+    .meta { width: 100%; margin-top: 5px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; color: hsl(var(--cover-hue) 31% 88%); font-size: 20px; line-height: 1.35; }
+    .album { min-width: 0; }
+    .time { flex: none; white-space: nowrap; font-size: 17px; font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body>
   <main id="container">
-    {{if cover}}<img class="ambient" src="{{cover}}" alt="">{{/if}}
-    <figure class="cover">
-      {{if cover}}<img src="{{cover}}" alt="专辑封面">{{else}}<div class="disc" aria-hidden="true"></div>{{/if}}
-    </figure>
-    <section class="info">
-      <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>勾栏听曲</div>
-      <div class="main">
+    <section class="surface">
+      <figure class="cover">
+        {{if cover}}<img src="{{cover}}" alt="专辑封面">{{else}}<div class="disc" aria-hidden="true"></div>{{/if}}
+      </figure>
+      <div class="info">
+        <div class="brand">今日无事,勾栏听曲</div>
         <h1>{{title}}</h1>
         <p class="artist">{{artist}}</p>
+        {{if album || duration}}
+        <div class="meta">
+          <span class="album">{{album}}</span>
+          {{if duration}}<time class="time">{{duration}}</time>{{/if}}
+        </div>
+        {{/if}}
       </div>
-      {{if album || duration}}
-      <div class="meta">
-        <span class="album">{{album}}</span>
-        {{if duration}}<time class="time">{{duration}}</time>{{/if}}
-      </div>
-      {{/if}}
     </section>
   </main>
+  <script>
+    (() => {
+      const image = document.querySelector('.cover img');
+      if (!image) return;
+
+      function applyCoverColors() {
+        if (!image.naturalWidth) return;
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 48;
+        const context = canvas.getContext('2d', { willReadFrequently: true });
+        if (!context) return;
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+        const tones = Array.from({ length: 12 }, () => ({ weight: 0, x: 0, y: 0, saturation: 0 }));
+        let visible = 0;
+        let colored = 0;
+        let totalLightness = 0;
+
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i + 3] < 128) continue;
+          const r = data[i] / 255;
+          const g = data[i + 1] / 255;
+          const b = data[i + 2] / 255;
+          const max = Math.max(r, g, b);
+          const min = Math.min(r, g, b);
+          const chroma = max - min;
+          const lightness = (max + min) / 2;
+          visible++;
+          totalLightness += lightness;
+          if (chroma < .08 || lightness < .08 || lightness > .94) continue;
+          colored++;
+
+          const channel = max === r ? (g - b) / chroma : max === g ? (b - r) / chroma + 2 : (r - g) / chroma + 4;
+          const hue = (channel * 60 + 360) % 360;
+          const saturation = chroma / (1 - Math.abs(2 * lightness - 1));
+          const weight = chroma * (1 - Math.abs(lightness - .52));
+          const tone = tones[Math.round(hue / 30) % tones.length];
+          const radians = hue * Math.PI / 180;
+          tone.weight += weight;
+          tone.x += Math.cos(radians) * weight;
+          tone.y += Math.sin(radians) * weight;
+          tone.saturation += saturation * weight;
+        }
+
+        const card = document.querySelector('#container');
+        if (visible === 0) return;
+        card.style.setProperty('--surface-lightness', (28 + 13 * totalLightness / visible) + '%');
+        if (colored < visible * .1) return;
+        const ranked = tones.filter(tone => tone.weight > 0).sort((a, b) => b.weight - a.weight);
+        const primary = ranked[0];
+        const hueOf = tone => (Math.atan2(tone.y, tone.x) * 180 / Math.PI + 360) % 360;
+        const baseHue = hueOf(primary);
+        const secondary = ranked.find(tone => {
+          const difference = Math.abs(hueOf(tone) - baseHue);
+          return tone.weight >= primary.weight * .28 && Math.min(difference, 360 - difference) >= 45;
+        }) || primary;
+        const saturationOf = tone => Math.min(74, 14 + 73 * tone.saturation / tone.weight) + '%';
+        card.style.setProperty('--cover-hue', baseHue);
+        card.style.setProperty('--cover-saturation', saturationOf(primary));
+        card.style.setProperty('--accent-hue', hueOf(secondary));
+        card.style.setProperty('--accent-saturation', saturationOf(secondary));
+      }
+
+      if (image.complete) applyCoverColors();
+      else image.addEventListener('load', applyCoverColors, { once: true });
+    })();
+  </script>
 </body>
 </html>

@@ -2,7 +2,9 @@
 
 作者 [@Dreamyc](https://github.com/Dreamyc)
 
-适用于 TRSS-Yunzai 和 SnowLuma OneBot v11。插件在 QQ 音乐搜索歌名、歌手和专辑封面，向你配置的聆澜音源请求音频，用 TRSS-Yunzai 自带的渲染器生成「勾栏听曲」歌曲卡片，再通过 SnowLuma 将音频作为私聊或群文件发送。
+适用于 TRSS-Yunzai 和 SnowLuma OneBot v11。插件在 QQ 音乐搜索歌名、歌手和专辑封面，向你配置的聆澜音源请求音频，用 TRSS-Yunzai 自带的渲染器生成歌曲卡片，再通过 SnowLuma 将音频作为私聊或群文件发送。
+
+卡片上的「今日无事,勾栏听曲」、歌名和歌曲信息均采用内置的思源黑体。背景色取自专辑封面。字体随包附带 [SIL 开源字体许可证](resources/fonts/OFL-Source-Han-Sans.txt)。[思源黑体官方项目](https://github.com/adobe-fonts/source-han-sans)
 
 ## 安装与配置
 

@@ -7,6 +7,7 @@ const ORDER = /^#(?:勾栏|聆澜)?点歌/;
 const SEARCH = /^#(?:勾栏|聆澜)?搜歌/;
 const SELECT = /^#(?:勾栏|聆澜)?选歌/;
 const template = fileURLToPath(new URL('./resources/song-card.html', import.meta.url));
+const cardFontUrl = new URL('./resources/fonts/SourceHanSansCN-VF.otf.woff2', import.meta.url).href;
 const active = new Set();
 const choices = new Map();
 const choiceTtl = 120_000;
@@ -54,9 +55,10 @@ async function replyCard(e, song) {
       saveId: 'song-card',
       imgType: 'jpeg',
       quality: 92,
-      pageGotoParams: { waitUntil: 'load', timeout: 15_000 },
+      pageGotoParams: { waitUntil: 'networkidle0', timeout: 15_000 },
       ...song,
       cover,
+      cardFontUrl,
     });
     if (image) {
       const receipt = await e.reply(image);
